@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Simple WebAssembly Example</title>
+</head>
+<body>
+    <h1>WebAssembly Add Function Example</h1>
+    <p>Open the browser console to see the result.</p>
+
+    <script>
+        // Base64-encoded WebAssembly binary
+        const base64 = "AGFzbQEAAAABBgFgAn9/AX8DAgEABwcBA2FkZAAACgkBBwAgACABags=";
+
+        // Convert base64 to Uint8Array
+        const binary = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+
+        WebAssembly.instantiate(binary.buffer).then(result => {
+            const add = result.instance.exports.add;
+            console.log("5 + 7 =", add(5, 7));
+        });
+    </script>
+</body>
+</html>
